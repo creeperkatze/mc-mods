@@ -29,6 +29,8 @@ public final class LodWorld {
 	private static final long MIN_LOD_BYTES = 1 << 20;
 	private static final long MIN_GROWTH_BYTES = 16 << 20;
 	private static final String REMEMBERED_FILE = "exchange.json";
+	private static final String SOURCE_BYTES = "source_bytes";
+	private static final String UNCOPYABLE_CHUNKS = "uncopyable_chunks";
 
 	private final Path root;
 	private final long seed;
@@ -97,19 +99,44 @@ public final class LodWorld {
 		if (bytes < MIN_LOD_BYTES) {
 			return false;
 		}
-		Long remembered = this.remembered().get(target);
+		Remembered remembered = this.remembered().get(target);
+		if (remembered == null) {
+			return true;
+		}
 		// Voxy's database shrinks and grows a bit on its own when it compacts
-		return remembered == null || bytes >= remembered + Math.max(MIN_GROWTH_BYTES, remembered / 4);
+		long sourceBytes = remembered.sourceBytes();
+		return bytes >= sourceBytes + Math.max(MIN_GROWTH_BYTES, sourceBytes / 4);
+	}
+
+	// Chunks that were still missing right after copying to the target, like the void of the End
+	public long uncopyable(LodMod target) {
+		Remembered remembered = this.remembered().get(target);
+		return remembered == null ? 0 : remembered.uncopyableChunks();
 	}
 
 	// Remembers how big each target's source is right now
 	public void remember(Collection<LodMod> targets) {
-		Map<LodMod, Long> remembered = this.remembered();
+		Map<LodMod, Remembered> remembered = this.remembered();
 		for (LodMod target : targets) {
-			remembered.put(target, this.lodBytes(target.other()));
+			remembered.put(target, new Remembered(this.lodBytes(target.other()), this.uncopyable(target)));
 		}
+		this.write(remembered);
+	}
+
+	public void rememberCopy(LodMod target, long uncopyableChunks) {
+		Map<LodMod, Remembered> remembered = this.remembered();
+		remembered.put(target, new Remembered(this.lodBytes(target.other()), uncopyableChunks));
+		this.write(remembered);
+	}
+
+	private void write(Map<LodMod, Remembered> remembered) {
 		JsonObject json = new JsonObject();
-		remembered.forEach((target, bytes) -> json.addProperty(target.key(), bytes));
+		remembered.forEach((target, entry) -> {
+			JsonObject object = new JsonObject();
+			object.addProperty(SOURCE_BYTES, entry.sourceBytes());
+			object.addProperty(UNCOPYABLE_CHUNKS, entry.uncopyableChunks());
+			json.add(target.key(), object);
+		});
 		Path file = this.root.resolve(REMEMBERED_FILE);
 		try {
 			Files.writeString(file, json.toString());
@@ -118,8 +145,8 @@ public final class LodWorld {
 		}
 	}
 
-	private Map<LodMod, Long> remembered() {
-		Map<LodMod, Long> remembered = new EnumMap<>(LodMod.class);
+	private Map<LodMod, Remembered> remembered() {
+		Map<LodMod, Remembered> remembered = new EnumMap<>(LodMod.class);
 		Path file = this.root.resolve(REMEMBERED_FILE);
 		if (!Files.isRegularFile(file)) {
 			return remembered;
@@ -128,14 +155,23 @@ public final class LodWorld {
 			JsonObject json = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
 			for (Map.Entry<String, JsonElement> entry : json.entrySet()) {
 				LodMod target = LodMod.byKey(entry.getKey());
-				if (target != null && entry.getValue().isJsonPrimitive() && entry.getValue().getAsJsonPrimitive().isNumber()) {
-					remembered.put(target, entry.getValue().getAsLong());
+				if (target != null && entry.getValue().isJsonObject()) {
+					JsonObject object = entry.getValue().getAsJsonObject();
+					remembered.put(target, new Remembered(number(object, SOURCE_BYTES), number(object, UNCOPYABLE_CHUNKS)));
 				}
 			}
 		} catch (Exception e) {
 			Exchange.LOGGER.warn("Failed to read {}", file, e);
 		}
 		return remembered;
+	}
+
+	private static long number(JsonObject object, String name) {
+		JsonElement element = object.get(name);
+		return element != null && element.isJsonPrimitive() && element.getAsJsonPrimitive().isNumber() ? element.getAsLong() : 0;
+	}
+
+	private record Remembered(long sourceBytes, long uncopyableChunks) {
 	}
 
 	private static long size(Path path) {

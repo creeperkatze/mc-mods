@@ -40,10 +40,23 @@ public final class LodCopy {
 			} else {
 				new ToDistantHorizons(this.world, this).run();
 			}
+			if (!this.stopped) {
+				this.rememberUncopyable();
+			}
 			this.state = this.stopped ? State.STOPPED : State.COMPLETED;
 		} catch (Throwable e) {
 			Exchange.LOGGER.error("Failed to copy the LODs to {}", this.target.key(), e);
 			this.state = State.FAILED;
+		}
+	}
+
+	// Whatever is still missing now can't be copied
+	private void rememberUncopyable() {
+		try {
+			this.world.rememberCopy(this.target, MissingAreas.count(this.world).get(this.target));
+		} catch (Exception e) {
+			Exchange.LOGGER.warn("Failed to count the areas that couldn't be copied", e);
+			this.world.rememberCopy(this.target, 0);
 		}
 	}
 

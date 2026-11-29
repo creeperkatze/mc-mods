@@ -20,6 +20,13 @@ final class MissingAreas {
 	private MissingAreas() {
 	}
 
+	// Leaves out what a copy to the target couldn't fill in before
+	static Map<LodMod, Long> copyable(LodWorld world) throws IOException, SQLException {
+		Map<LodMod, Long> missing = count(world);
+		missing.replaceAll((target, chunks) -> Math.max(0, chunks - world.uncopyable(target)));
+		return missing;
+	}
+
 	// The chunks each target is missing that the other mod has
 	static Map<LodMod, Long> count(LodWorld world) throws IOException, SQLException {
 		long toVoxy = 0;

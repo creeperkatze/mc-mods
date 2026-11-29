@@ -42,7 +42,7 @@ public final class CopyFlow {
 			if (offered.isEmpty()) {
 				return false;
 			}
-			Map<LodMod, Long> missing = MissingAreas.count(world);
+			Map<LodMod, Long> missing = MissingAreas.copyable(world);
 			// So the next open doesn't count again until the source grows
 			world.remember(offered.stream().filter(target -> missing.get(target) == 0).toList());
 			List<LodMod> targets = useful(offered, missing);
@@ -99,7 +99,7 @@ public final class CopyFlow {
 		Map<LodMod, Long> missing;
 		try {
 			world = loadWorld(minecraft, access);
-			missing = MissingAreas.count(world);
+			missing = MissingAreas.copyable(world);
 		} catch (Exception e) {
 			Exchange.LOGGER.error("Failed to read the world for copying LODs", e);
 			failed(back);
@@ -148,8 +148,6 @@ public final class CopyFlow {
 		LodMod target = job.target();
 		switch (job.state()) {
 			case COMPLETED -> {
-				// Copying straight back would add nothing either
-				world.remember(List.of(LodMod.values()));
 				Component title = Component.translatable("exchange.done.title", target.displayName());
 				Component message = target.other().isLoaded() ? Component.translatable("exchange.done.message", target.other().displayName()) : null;
 				SystemToast.add(minecraft.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION, title, message);
