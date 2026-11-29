@@ -1,0 +1,21 @@
+{
+	"exchange.mod.distant_horizons": "Distant Horizons",
+	"exchange.mod.voxy": "Voxy",
+	"exchange.prompt.title": "LODs kopieren?",
+	"exchange.prompt.message": "%1$s hat etwa %2$s Chunks, die %3$s fehlen.",
+	"exchange.prompt.message.both": "%3$s fehlen etwa %2$s Chunks und %1$s etwa %4$s.",
+	"exchange.prompt.copy": "Nach %s kopieren",
+	"exchange.prompt.skip": "Überspringen",
+	"exchange.edit.copy": "LODs kopieren...",
+	"exchange.edit.copy.needs_mod": "Benötigt Distant Horizons oder Voxy.",
+	"exchange.edit.none.title": "Keine LODs zum Kopieren",
+	"exchange.edit.none.message": "Keine, die deine installierten Mods verwenden können.",
+	"exchange.edit.same.title": "Nichts zu kopieren",
+	"exchange.edit.same.message": "Beide Mods haben bereits dieselben Bereiche.",
+	"exchange.progress.title": "LODs werden nach %s kopiert",
+	"exchange.progress.dimension": "%s: %s%%",
+	"exchange.done.title": "LODs nach %s kopiert",
+	"exchange.done.message": "%s hat jetzt die Bereiche von %s.",
+	"exchange.failed.title": "Die LODs konnten nicht kopiert werden",
+	"exchange.failed.message": "Details findest du im Protokoll."
+}
