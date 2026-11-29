@@ -149,7 +149,7 @@ public final class CopyFlow {
 		switch (job.state()) {
 			case COMPLETED -> {
 				Component title = Component.translatable("exchange.done.title", target.displayName());
-				Component message = target.other().isLoaded() ? Component.translatable("exchange.done.message", target.other().displayName()) : null;
+				Component message = Component.translatable("exchange.done.message", target.displayName(), target.other().displayName());
 				SystemToast.add(minecraft.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION, title, message);
 				then.run();
 			}

@@ -15,7 +15,7 @@
 	"exchange.progress.title": "Copying LODs to %s",
 	"exchange.progress.dimension": "%s: %s%%",
 	"exchange.done.title": "Copied LODs to %s",
-	"exchange.done.message": "You can remove %s now.",
+	"exchange.done.message": "%s now has the areas from %s.",
 	"exchange.failed.title": "Couldn't copy the LODs",
 	"exchange.failed.message": "The log has the details."
 }
