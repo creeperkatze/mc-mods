@@ -1,15 +1,19 @@
 package dev.creeperkatze.exchange;
 
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 final class Workers implements AutoCloseable {
-	private static final int THREADS = Math.clamp(Runtime.getRuntime().availableProcessors() - 2, 1, 8);
+	// Half the cores at low priority keeps the computer usable
+	private static final int THREADS = Math.clamp(Runtime.getRuntime().availableProcessors() / 2, 1, 8);
 	private static final int MAX_LOGGED_FAILURES = 10;
 
-	private final ThreadPoolExecutor executor;
+	private final ExecutorService executor;
+	// Bounds the queued areas to keep memory low
+	private final Semaphore queued = new Semaphore(THREADS * 2);
 	private final AtomicInteger failures = new AtomicInteger();
 
 	interface Task {
@@ -18,17 +22,16 @@ final class Workers implements AutoCloseable {
 
 	Workers() {
 		AtomicInteger count = new AtomicInteger();
-		// Running full queues on the submitting thread keeps memory bounded
-		this.executor = new ThreadPoolExecutor(
-			THREADS, THREADS, 0, TimeUnit.SECONDS, new ArrayBlockingQueue<>(THREADS * 4), runnable -> {
-				Thread thread = new Thread(runnable, "Exchange Worker " + count.incrementAndGet());
-				thread.setDaemon(true);
-				return thread;
-			}, new ThreadPoolExecutor.CallerRunsPolicy()
-		);
+		this.executor = Executors.newFixedThreadPool(THREADS, runnable -> {
+			Thread thread = new Thread(runnable, "Exchange Worker " + count.incrementAndGet());
+			thread.setDaemon(true);
+			thread.setPriority(Thread.MIN_PRIORITY);
+			return thread;
+		});
 	}
 
 	void submit(String area, Task task) {
+		this.queued.acquireUninterruptibly();
 		this.executor.execute(() -> {
 			try {
 				task.run();
@@ -36,6 +39,8 @@ final class Workers implements AutoCloseable {
 				if (this.failures.incrementAndGet() <= MAX_LOGGED_FAILURES) {
 					Exchange.LOGGER.warn("Failed to copy the LODs at {}", area, e);
 				}
+			} finally {
+				this.queued.release();
 			}
 		});
 	}

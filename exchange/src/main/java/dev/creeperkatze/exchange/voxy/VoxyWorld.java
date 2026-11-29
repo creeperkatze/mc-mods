@@ -33,6 +33,7 @@ public final class VoxyWorld implements AutoCloseable {
 				runnable.run();
 			}, "Exchange Voxy Saver");
 			thread.setDaemon(true);
+			thread.setPriority(Thread.MIN_PRIORITY);
 			return thread;
 		}
 	);
