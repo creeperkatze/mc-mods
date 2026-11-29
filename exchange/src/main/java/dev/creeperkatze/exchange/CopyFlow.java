@@ -55,7 +55,8 @@ public final class CopyFlow {
 				then.run();
 			}, then);
 			return true;
-		} catch (Exception e) {
+		// Native libraries only ship for Windows and Linux
+		} catch (Exception | LinkageError e) {
 			Exchange.LOGGER.error("Failed to check the world for LODs", e);
 		}
 		return false;
@@ -100,7 +101,7 @@ public final class CopyFlow {
 		try {
 			world = loadWorld(minecraft, access);
 			missing = MissingAreas.copyable(world);
-		} catch (Exception e) {
+		} catch (Exception | LinkageError e) {
 			Exchange.LOGGER.error("Failed to read the world for copying LODs", e);
 			failed(back);
 			return;
