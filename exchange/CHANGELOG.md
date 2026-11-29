@@ -9,6 +9,7 @@
 ### Fixed
 
 - Rough placeholder terrain from Distant Horizons no longer turns into floating slices in Voxy.
+- Snowy slopes and plants copied to Voxy no longer have black sides.
 
 ## [1.0.0] - 2026-11-29
 

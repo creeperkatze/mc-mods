@@ -178,7 +178,8 @@ final class ToVoxy {
 			}
 		}
 
-		// A point stores the light above it. Its voxels take the light of the next point down.
+		// A point stores the light above it and the next point down the light at its bottom.
+		// Its voxels take the brighter one since Distant Horizons leaves snow layers and plants dark.
 		private void fillColumn(long[] blocks, long[] points, long[] ids, int x, int z) {
 			for (int i = 0; i < points.length; i++) {
 				long point = points[i];
@@ -186,8 +187,10 @@ final class ToVoxy {
 				if (id >= ids.length) {
 					continue;
 				}
-				long lightPoint = points[Math.min(i + 1, points.length - 1)];
-				long voxel = Mapper.withLight(ids[id], DhSection.skyLight(lightPoint) | DhSection.blockLight(lightPoint) << 4);
+				long below = points[Math.min(i + 1, points.length - 1)];
+				int skyLight = Math.max(DhSection.skyLight(point), DhSection.skyLight(below));
+				int blockLight = Math.max(DhSection.blockLight(point), DhSection.blockLight(below));
+				long voxel = Mapper.withLight(ids[id], skyLight | blockLight << 4);
 				int bottom = DhSection.bottomY(point);
 				int top = Math.min(bottom + DhSection.height(point), this.height);
 				for (int y = bottom; y < top; y++) {
