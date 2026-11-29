@@ -151,7 +151,10 @@ final class ToVoxy {
 			Arrays.fill(blocks, 0);
 			for (int x = 0; x < CHUNK; x++) {
 				for (int z = 0; z < CHUNK; z++) {
-					this.fillColumn(blocks, area.columns[DhSection.index(offsetX + x, offsetZ + z)], ids, x, z);
+					int index = DhSection.index(offsetX + x, offsetZ + z);
+					if (area.hasColumn(index)) {
+						this.fillColumn(blocks, area.columns[index], ids, x, z);
+					}
 				}
 			}
 			VoxelizedSection section = this.section.get();
@@ -228,7 +231,7 @@ final class ToVoxy {
 		private static boolean hasColumns(DhSection area, int offsetX, int offsetZ) {
 			for (int x = offsetX; x < offsetX + CHUNK; x++) {
 				for (int z = offsetZ; z < offsetZ + CHUNK; z++) {
-					if (area.columns[DhSection.index(x, z)].length > 0) {
+					if (area.hasColumn(DhSection.index(x, z))) {
 						return true;
 					}
 				}

@@ -15,6 +15,8 @@ import java.util.List;
 public final class DhSection {
 	public static final int WIDTH = 64;
 	public static final int COLUMNS = WIDTH * WIDTH;
+	// Copied from a coarser detail level until Distant Horizons generates the column properly
+	private static final byte GENERATION_DOWN_SAMPLED = -1;
 	public static final byte GENERATION_EMPTY = 0;
 	public static final byte GENERATION_LIGHT = 9;
 	private static final byte GENERATION_SURFACE = 5;
@@ -75,13 +77,8 @@ public final class DhSection {
 		return (int) (point >>> 60 & 0xF);
 	}
 
-	public boolean hasData() {
-		for (long[] column : this.columns) {
-			if (column.length > 0) {
-				return true;
-			}
-		}
-		return false;
+	public boolean hasColumn(int index) {
+		return this.columns[index].length > 0 && this.generationSteps[index] != GENERATION_DOWN_SAMPLED;
 	}
 
 	public static DhSection decode(DhRow row, byte targetFormat) throws IOException {

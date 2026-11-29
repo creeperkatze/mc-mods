@@ -140,7 +140,7 @@ final class ToDistantHorizons {
 					for (int localX = 0; localX < SECTION; localX++) {
 						for (int localZ = 0; localZ < SECTION; localZ++) {
 							int index = DhSection.index(sectionX * SECTION + localX, sectionZ * SECTION + localZ);
-							if (area.columns[index].length > 0) {
+							if (area.hasColumn(index)) {
 								continue;
 							}
 							long[] points = this.points(voxels, runs, localZ * SECTION + localX, area.mapping, idsByEntry, ids);
