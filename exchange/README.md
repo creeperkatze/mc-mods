@@ -5,6 +5,8 @@
 
 Exchange copies your saved Distant Horizons and Voxy LODs between the two mods when you open a world, so you don't have to explore it again.
 
+![Showcase](https://raw.githubusercontent.com/creeperkatze/mc-mods/main/exchange/media/screenshots/variants/copy.webp)
+
 ## ✨ Features
 
 ### Both directions
