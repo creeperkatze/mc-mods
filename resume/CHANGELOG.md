@@ -6,6 +6,10 @@
 
 - Reworked mod icon.
 
+### Fixed
+
+- The banner in the NeoForge mod list no longer has empty space on the sides.
+
 ## [1.0.0] - 2026-11-14
 
 ### Added

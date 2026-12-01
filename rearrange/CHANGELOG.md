@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The banner in the NeoForge mod list no longer has empty space on the sides.
+
 ## [1.1.2] - 2026-11-24
 
 ### Changed
