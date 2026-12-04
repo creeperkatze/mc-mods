@@ -9,7 +9,7 @@
 	</g>
 	<g transform="translate(64 64) scale(1.04) translate(-63 -64)">
 		<rect x="18.25" y="24.25" width="71.5" height="43.5" rx="3" fill="none" stroke="#fff" stroke-width="8.5"/>
-		<rect x="42" y="70" width="12" height="14" fill="#fff"/>
+		<rect x="48" y="70" width="12" height="14" fill="#fff"/>
 		<rect x="8" y="78" width="70" height="36" rx="10" fill="#e5484d"/>
 		<rect x="14" y="84" width="58" height="24" rx="4" fill="#fff"/>
 		<g fill="#e5484d">
