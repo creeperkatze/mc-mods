@@ -1,18 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
 	<rect width="128" height="128" fill="#c850b0"/>
-	<g fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-		<path d="M9 21 V9 H21"/>
-		<path d="M103 9 H119 V25"/>
-		<path d="M9 101 V119 H27"/>
-		<path d="M119 105 V119 H105"/>
+	<g opacity="0.25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+		<path d="M4 10 H14 M9 5 V15"/>
+		<path d="M56 7 H64 M60 3 V11"/>
+		<path d="M117 52 H125 M121 48 V56"/>
+		<path d="M113 119 H123 M118 114 V124"/>
+		<path d="M36 121 H44 M40 117 V125"/>
+		<path d="M3 82 H11 M7 78 V86"/>
 	</g>
-	<g transform="translate(64 64) scale(1.1) translate(-64 -64)">
-		<g transform="translate(5.82 8)">
-			<rect x="20" y="26" width="76" height="60" rx="3" fill="none" stroke="#fff" stroke-width="8.5"/>
-			<g fill="#fff">
-				<path d="M29 77 V64 H50 V52 H40 V41 H45 V34 H61 V41 H66 V52 H56 V64 H87 V77 Z"/>
-				<rect x="74" y="38" width="8" height="8"/>
-			</g>
-		</g>
-	</g>
+	<path d="M24 46 V30 A6 6 0 0 1 30 24 H46 M82 24 H98 A6 6 0 0 1 104 30 V46 M104 82 V98 A6 6 0 0 1 98 104 H82 M46 104 H30 A6 6 0 0 1 24 98 V82" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+	<path d="M55 46 L82 64 L55 82 Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+	<path d="M55 46 L82 64 L55 82 Z" fill="#fff"/>
 </svg>
