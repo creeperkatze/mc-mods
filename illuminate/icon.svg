@@ -1,41 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
 	<rect width="128" height="128" fill="#e5484d"/>
 	<g opacity="0.25" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round">
-		<path d="M18 5 Q19.98 12.02 27 14 Q19.98 15.98 18 23 Q16.02 15.98 9 14 Q16.02 12.02 18 5 Z"/>
-		<path d="M51 3 Q51.88 6.12 55 7 Q51.88 7.88 51 11 Q50.12 7.88 47 7 Q50.12 6.12 51 3 Z"/>
-		<path d="M92 7 Q92.88 10.12 96 11 Q92.88 11.88 92 15 Q91.12 11.88 88 11 Q91.12 10.12 92 7 Z"/>
-		<path d="M117 17 Q118.1 20.9 122 22 Q118.1 23.1 117 27 Q115.9 23.1 112 22 Q115.9 20.9 117 17 Z"/>
-		<path d="M41 69 Q41.88 72.12 45 73 Q41.88 73.88 41 77 Q40.12 73.88 37 73 Q40.12 72.12 41 69 Z"/>
-		<path d="M122 76 Q122.88 79.12 126 80 Q122.88 80.88 122 84 Q121.12 80.88 118 80 Q121.12 79.12 122 76 Z"/>
-		<path d="M10 100 Q11.32 104.68 16 106 Q11.32 107.32 10 112 Q8.68 107.32 4 106 Q8.68 104.68 10 100 Z"/>
-		<path d="M37 117 Q37.88 120.12 41 121 Q37.88 121.88 37 125 Q36.12 121.88 33 121 Q36.12 120.12 37 117 Z"/>
-		<path d="M79 111 Q79.88 114.12 83 115 Q79.88 115.88 79 119 Q78.12 115.88 75 115 Q78.12 114.12 79 111 Z"/>
-		<path d="M117 107 Q118.32 111.68 123 113 Q118.32 114.32 117 119 Q115.68 114.32 111 113 Q115.68 111.68 117 107 Z"/>
+		<path d="M7 0.5 Q8.43 5.57 13.5 7 Q8.43 8.43 7 13.5 Q5.57 8.43 0.5 7 Q5.57 5.57 7 0.5 Z"/>
+		<path d="M62 -8 Q63.76 -1.76 70 0 Q63.76 1.76 62 8 Q60.24 1.76 54 0 Q60.24 -1.76 62 -8 Z"/>
+		<path d="M113 12 Q114.98 19.02 122 21 Q114.98 22.98 113 30 Q111.02 22.98 104 21 Q111.02 19.02 113 12 Z"/>
+		<path d="M42 120 Q43.76 126.24 50 128 Q43.76 129.76 42 136 Q40.24 129.76 34 128 Q40.24 126.24 42 120 Z"/>
+		<path d="M121 115 Q122.32 119.68 127 121 Q122.32 122.32 121 127 Q119.68 122.32 115 121 Q119.68 119.68 121 115 Z"/>
 	</g>
-	<g transform="translate(64 64) scale(1.18) translate(-64 -64)">
-		<rect x="46" y="32" width="36" height="24" rx="3" fill="none" stroke="#fff" stroke-width="8.5"/>
-		<g fill="#fff">
-			<rect x="60" y="59.25" width="8" height="7"/>
-			<rect x="52" y="65.25" width="24" height="6" rx="2"/>
-			<rect x="20" y="36" width="16" height="38" rx="3"/>
-			<rect x="92" y="36" width="16" height="38" rx="3"/>
-			<rect x="26" y="80" width="76" height="21" rx="3"/>
-		</g>
+	<g transform="translate(64 64) scale(1.04) translate(-63 -64)">
+		<rect x="18.25" y="24.25" width="71.5" height="43.5" rx="3" fill="none" stroke="#fff" stroke-width="8.5"/>
+		<rect x="42" y="70" width="12" height="14" fill="#fff"/>
+		<rect x="8" y="78" width="70" height="36" rx="10" fill="#e5484d"/>
+		<rect x="14" y="84" width="58" height="24" rx="4" fill="#fff"/>
 		<g fill="#e5484d">
-			<circle cx="28" cy="45" r="2.5"/>
-			<circle cx="28" cy="63" r="5"/>
-			<circle cx="100" cy="45" r="2.5"/>
-			<circle cx="100" cy="63" r="5"/>
-			<rect x="30.5" y="84" width="7" height="5" rx="1.2"/>
-			<rect x="40.5" y="84" width="7" height="5" rx="1.2"/>
-			<rect x="50.5" y="84" width="7" height="5" rx="1.2"/>
-			<rect x="60.5" y="84" width="7" height="5" rx="1.2"/>
-			<rect x="70.5" y="84" width="7" height="5" rx="1.2"/>
-			<rect x="80.5" y="84" width="7" height="5" rx="1.2"/>
-			<rect x="90.5" y="84" width="7" height="5" rx="1.2"/>
-			<rect x="30.5" y="92" width="7" height="5" rx="1.2"/>
-			<rect x="40.5" y="92" width="47" height="5" rx="1.2"/>
-			<rect x="90.5" y="92" width="7" height="5" rx="1.2"/>
+			<rect x="19" y="89" width="7" height="5.5" rx="1.2"/>
+			<rect x="29.25" y="89" width="7" height="5.5" rx="1.2"/>
+			<rect x="39.5" y="89" width="7" height="5.5" rx="1.2"/>
+			<rect x="49.75" y="89" width="7" height="5.5" rx="1.2"/>
+			<rect x="60" y="89" width="7" height="5.5" rx="1.2"/>
+			<rect x="19" y="97.5" width="7" height="5.5" rx="1.2"/>
+			<rect x="29.25" y="97.5" width="27.5" height="5.5" rx="1.2"/>
+			<rect x="60" y="97.5" width="7" height="5.5" rx="1.2"/>
 		</g>
+		<rect x="72" y="36" width="46" height="78" rx="10" fill="#e5484d"/>
+		<rect x="78" y="42" width="34" height="66" rx="4" fill="#fff"/>
+		<circle cx="95" cy="51" r="3" fill="#e5484d"/>
+		<rect x="92.5" y="61" width="5" height="37" rx="2.5" fill="#e5484d"/>
 	</g>
 </svg>
