@@ -56,6 +56,7 @@ jobs:
           name: ${{ steps.info.outputs.name }}
           files: jars/**/${{ steps.info.outputs.mod }}-*.jar
           body_path: notes.md
+          token: ${{ secrets.GH_PAT }}
           tag_name: ${{ env.TAG }}
 
   publish:
