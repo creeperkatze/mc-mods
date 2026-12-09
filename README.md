@@ -19,15 +19,74 @@ All my Minecraft mods in one place.
 
 ## 📦 Mods
 
-| Icon                                                                                                  | Name                      | Description                                                                                                                                           | Links                                                                                                                                                                                                                                                                          |
-| ----------------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <img src="accelerate/src/main/resources/assets/accelerate/icon.png" width="48" alt="Accelerate icon"> | [Accelerate](accelerate/) | Change and configure your creative and spectator fly speed with the scroll wheel to fly up to 1000x faster.                                           | <a href="https://modrinth.com/mod/MEVdpviL"><img src="https://modrinth.com/favicon.ico" width="16" alt="">&nbsp;Modrinth</a><br><a href="https://www.curseforge.com/projects/1778908"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt="">&nbsp;CurseForge</a> |
-| <img src="rearrange/src/main/resources/assets/rearrange/icon.png" width="48" alt="Rearrange icon">    | [Rearrange](rearrange/)   | Drag and drop to reorder and sort your multiplayer server list, singleplayer worlds, resource packs and data packs.                                   | <a href="https://modrinth.com/mod/LI06Bzs9"><img src="https://modrinth.com/favicon.ico" width="16" alt="">&nbsp;Modrinth</a><br><a href="https://www.curseforge.com/projects/1780189"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt="">&nbsp;CurseForge</a> |
-| <img src="organize/src/main/resources/assets/organize/icon.png" width="48" alt="Organize icon">       | [Organize](organize/)     | Sort your resource packs into folders and browse them in the pack screen.                                                                             | <a href="https://modrinth.com/mod/JC5JBj2W"><img src="https://modrinth.com/favicon.ico" width="16" alt="">&nbsp;Modrinth</a><br><a href="https://www.curseforge.com/projects/1780188"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt="">&nbsp;CurseForge</a> |
-| <img src="gather/src/main/resources/assets/gather/icon.png" width="48" alt="Gather icon">             | [Gather](gather/)         | Host your world for friends with offline mode, more players, a custom server name and more LAN options.                                               |                                                                                                                                                                                                                                                                                |
-| <img src="illuminate/src/main/resources/assets/illuminate/icon.png" width="48" alt="Illuminate icon"> | [Illuminate](illuminate/) | Bring your room into the game with ambient RGB lighting for biomes, weather, damage, status effects and more through OpenRGB, SignalRGB and Hyperion. | <a href="https://modrinth.com/mod/i9Haq2Rw"><img src="https://modrinth.com/favicon.ico" width="16" alt="">&nbsp;Modrinth</a><br><a href="https://www.curseforge.com/projects/1795192"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt="">&nbsp;CurseForge</a> |
-| <img src="resume/src/main/resources/assets/resume/icon.png" width="48" alt="Resume icon">             | [Resume](resume/)         | See where you left off while your world or server loads, with a screenshot of the moment you quit as the loading screen.                              | <a href="https://modrinth.com/mod/OqUhIefq"><img src="https://modrinth.com/favicon.ico" width="16" alt="">&nbsp;Modrinth</a><br><a href="https://www.curseforge.com/projects/1796754"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt="">&nbsp;CurseForge</a> |
-| <img src="exchange/src/main/resources/assets/exchange/icon.png" width="48" alt="Exchange icon">       | [Exchange](exchange/)     | Copy your saved Distant Horizons and Voxy LODs between the two mods when you open a world, so you don't have to explore it again.                     | <a href="https://modrinth.com/mod/U0ZAI8Lr"><img src="https://modrinth.com/favicon.ico" width="16" alt="">&nbsp;Modrinth</a><br><a href="https://www.curseforge.com/projects/1837564"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt="">&nbsp;CurseForge</a> |
+<table>
+  <tr>
+    <th>Icon</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Links</th>
+  </tr>
+  <tr>
+    <td><img src="accelerate/src/main/resources/assets/accelerate/icon.png" width="48" alt="Accelerate icon"></td>
+    <td><a href="accelerate/">Accelerate</a></td>
+    <td>Change and configure your creative and spectator fly speed with the scroll wheel to fly up to 1000x faster.</td>
+    <td nowrap>
+      <a href="https://modrinth.com/mod/MEVdpviL"><img src="https://modrinth.com/favicon.ico" width="16" alt=""> Modrinth</a><br>
+      <a href="https://www.curseforge.com/projects/1778908"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt=""> CurseForge</a>
+    </td>
+  </tr>
+  <tr>
+    <td><img src="rearrange/src/main/resources/assets/rearrange/icon.png" width="48" alt="Rearrange icon"></td>
+    <td><a href="rearrange/">Rearrange</a></td>
+    <td>Drag and drop to reorder and sort your multiplayer server list, singleplayer worlds, resource packs and data packs.</td>
+    <td nowrap>
+      <a href="https://modrinth.com/mod/LI06Bzs9"><img src="https://modrinth.com/favicon.ico" width="16" alt=""> Modrinth</a><br>
+      <a href="https://www.curseforge.com/projects/1780189"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt=""> CurseForge</a>
+    </td>
+  </tr>
+  <tr>
+    <td><img src="organize/src/main/resources/assets/organize/icon.png" width="48" alt="Organize icon"></td>
+    <td><a href="organize/">Organize</a></td>
+    <td>Sort your resource packs into folders and browse them in the pack screen.</td>
+    <td nowrap>
+      <a href="https://modrinth.com/mod/JC5JBj2W"><img src="https://modrinth.com/favicon.ico" width="16" alt=""> Modrinth</a><br>
+      <a href="https://www.curseforge.com/projects/1780188"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt=""> CurseForge</a>
+    </td>
+  </tr>
+  <tr>
+    <td><img src="gather/src/main/resources/assets/gather/icon.png" width="48" alt="Gather icon"></td>
+    <td><a href="gather/">Gather</a></td>
+    <td>Host your world for friends with offline mode, more players, a custom server name and more LAN options.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><img src="illuminate/src/main/resources/assets/illuminate/icon.png" width="48" alt="Illuminate icon"></td>
+    <td><a href="illuminate/">Illuminate</a></td>
+    <td>Bring your room into the game with ambient RGB lighting for biomes, weather, damage, status effects and more through OpenRGB, SignalRGB and Hyperion.</td>
+    <td nowrap>
+      <a href="https://modrinth.com/mod/i9Haq2Rw"><img src="https://modrinth.com/favicon.ico" width="16" alt=""> Modrinth</a><br>
+      <a href="https://www.curseforge.com/projects/1795192"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt=""> CurseForge</a>
+    </td>
+  </tr>
+  <tr>
+    <td><img src="resume/src/main/resources/assets/resume/icon.png" width="48" alt="Resume icon"></td>
+    <td><a href="resume/">Resume</a></td>
+    <td>See where you left off while your world or server loads, with a screenshot of the moment you quit as the loading screen.</td>
+    <td nowrap>
+      <a href="https://modrinth.com/mod/OqUhIefq"><img src="https://modrinth.com/favicon.ico" width="16" alt=""> Modrinth</a><br>
+      <a href="https://www.curseforge.com/projects/1796754"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt=""> CurseForge</a>
+    </td>
+  </tr>
+  <tr>
+    <td><img src="exchange/src/main/resources/assets/exchange/icon.png" width="48" alt="Exchange icon"></td>
+    <td><a href="exchange/">Exchange</a></td>
+    <td>Copy your saved Distant Horizons and Voxy LODs between the two mods when you open a world, so you don't have to explore it again.</td>
+    <td nowrap>
+      <a href="https://modrinth.com/mod/U0ZAI8Lr"><img src="https://modrinth.com/favicon.ico" width="16" alt=""> Modrinth</a><br>
+      <a href="https://www.curseforge.com/projects/1837564"><img src="https://cdn.simpleicons.org/curseforge" width="16" alt=""> CurseForge</a>
+    </td>
+  </tr>
+</table>
 
 ## 🌐 Translating
 
