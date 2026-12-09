@@ -2,7 +2,7 @@ plugins {
 	id("mc-mods.root")
 }
 
-stonecutter active "26.3-fabric"
+stonecutter active "26.4-fabric"
 
 stonecutter parameters {
 	constants.match(node.metadata.project.substringAfterLast('-'), "fabric", "neoforge")
@@ -57,5 +57,14 @@ stonecutter parameters {
 		replace(".gui.setOverlayMessage(", ".gui.hud.setOverlayMessage(")
 		replace("getMainCamera()", "mainCamera()")
 		replace("getNightVisionScale(", "nightVisionScale(")
+	}
+
+	// 26.4 moved GUI pipelines out of RenderPipelines, renamed the camera fog getter and replaced Mth.clamp with Math.clamp
+	replacements.string(current.parsed >= "26.4") {
+		include("**/*.java")
+		replace("import net.minecraft.client.renderer.RenderPipelines;", "import net.minecraft.client.gui.GuiPipeline;")
+		replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
+		replace("getFluidInCamera()", "getFogType()")
+		replace("Lnet/minecraft/util/Mth;clamp(FFF)F", "Ljava/lang/Math;clamp(FFF)F")
 	}
 }

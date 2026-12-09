@@ -1,7 +1,9 @@
 package dev.creeperkatze.resume.mixin;
 
 import dev.creeperkatze.resume.LoadingBackground;
-import net.minecraft.client.DeltaTracker;
+//? if <26.4 {
+/*import net.minecraft.client.DeltaTracker;
+*///?}
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //? if >=26.2 {
 import net.minecraft.client.gui.Hud;
@@ -24,7 +26,11 @@ public class HudMixin {
 	//?} else {
 	/*@Inject(method = "render", at = @At("TAIL"))
 	*///?}
-	private void resume$extractFade(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	//? if >=26.4 {
+	private void resume$extractFade(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+	//?} else {
+	/*private void resume$extractFade(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	*///?}
 		LoadingBackground.extractFade(graphics);
 	}
 }

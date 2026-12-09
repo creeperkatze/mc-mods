@@ -7,7 +7,12 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+//? if >=26.4 {
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
+//?} else {
+/*import net.minecraft.client.renderer.texture.DynamicTexture;
+*///?}
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
@@ -27,6 +32,10 @@ public final class PackFolderIcons {
 	// Recursive Resources and Pack Manager can name the icon in folder.json
 	private static final String META_FILE = "folder.json";
 	private static final Map<Path, Icon> ICONS = new HashMap<>();
+	//? if >=26.4 {
+	// The texture manager doesn't free external textures, so replaced icons get closed here
+	private static final Map<Identifier, TextureResources> TEXTURES = new HashMap<>();
+	//?}
 
 	private PackFolderIcons() {
 	}
@@ -69,11 +78,21 @@ public final class PackFolderIcons {
 	private static @Nullable Identifier load(Path file) {
 		Identifier location = Identifier.fromNamespaceAndPath(Organize.MOD_ID, "pack_folder/" + Hashing.sha1().hashUnencodedChars(file.toAbsolutePath().toString()));
 		try (InputStream stream = Files.newInputStream(file)) {
-			NativeImage image = NativeImage.read(stream);
-			//? if >=1.21.5 {
+			//? if >=26.4 {
+			try (NativeImage image = NativeImage.read(stream)) {
+				TextureResources texture = TextureResources.from2dImage(location::toString, image);
+				Minecraft.getInstance().getTextureManager().registerProvider(location, new ExternalTextureProvider(texture));
+				TextureResources replaced = TEXTURES.put(location, texture);
+				if (replaced != null) {
+					replaced.close();
+				}
+			}
+			//?} else if >=1.21.5 {
+			/*NativeImage image = NativeImage.read(stream);
 			Minecraft.getInstance().getTextureManager().register(location, new DynamicTexture(location::toString, image));
-			//?} else {
-			/*Minecraft.getInstance().getTextureManager().register(location, new DynamicTexture(image));
+			*///?} else {
+			/*NativeImage image = NativeImage.read(stream);
+			Minecraft.getInstance().getTextureManager().register(location, new DynamicTexture(image));
 			*///?}
 			return location;
 		} catch (IOException e) {

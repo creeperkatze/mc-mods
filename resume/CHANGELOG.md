@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Support for Minecraft 26.4.
+
 ### Changed
 
 - Reworked mod icon.

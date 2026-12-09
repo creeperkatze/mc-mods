@@ -18,7 +18,7 @@ import net.minecraft.server.packs.repository.PackCompatibility;
 import net.minecraft.server.packs.repository.PackSource;
 *///?}
 //? if >=1.21.6 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -116,12 +116,17 @@ public class PackFolderEntry extends TransferableSelectionList.Entry {
 		*///?}
 	}
 
-	//? if >=1.21.9 {
+	//? if >=26.4 {
 	@Override
+	public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+		this.extract(graphics, this.getContentX(), this.getContentY(), graphics.mouseX(), graphics.mouseY(), hovered, graphics.partialTicks());
+	}
+	//?} else if >=1.21.9 {
+	/*@Override
 	public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
 		this.extract(graphics, this.getContentX(), this.getContentY(), mouseX, mouseY, hovered, a);
 	}
-	//?} else {
+	*///?} else {
 	/*@Override
 	public void render(GuiGraphicsExtractor graphics, int index, int y, int x, int width, int height, int mouseX, int mouseY, boolean hovered, float a) {
 		this.extract(graphics, x, y, mouseX, mouseY, hovered, a);
@@ -131,7 +136,7 @@ public class PackFolderEntry extends TransferableSelectionList.Entry {
 	private void extract(GuiGraphicsExtractor graphics, int x, int y, int mouseX, int mouseY, boolean hovered, float a) {
 		if (this.icon != null) {
 			//? if >=1.21.6 {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, this.icon, x, y, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
+			graphics.blit(GuiPipeline.TEXTURED, this.icon, x, y, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
 			//?} else {
 			/*graphics.blit(this.icon, x, y, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
 			*///?}
@@ -176,7 +181,7 @@ public class PackFolderEntry extends TransferableSelectionList.Entry {
 
 	private void blitSprite(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y) {
 		//? if >=1.21.6 {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, ICON_SIZE, ICON_SIZE);
+		graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, ICON_SIZE, ICON_SIZE);
 		//?} else {
 		/*graphics.blitSprite(sprite, x, y, ICON_SIZE, ICON_SIZE);
 		*///?}
@@ -189,9 +194,11 @@ public class PackFolderEntry extends TransferableSelectionList.Entry {
 		/*widget.setWidth(width);
 		*///?}
 		widget.setPosition(x, y);
-		//? if >=26.1 {
-		widget.extractRenderState(graphics, mouseX, mouseY, a);
-		//?} else {
+		//? if >=26.4 {
+		widget.extractRenderState(graphics);
+		//?} else if >=26.1 {
+		/*widget.extractRenderState(graphics, mouseX, mouseY, a);
+		*///?} else {
 		/*widget.render(graphics, mouseX, mouseY, a);
 		*///?}
 	}

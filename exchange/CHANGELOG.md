@@ -4,6 +4,7 @@
 
 ### Added
 
+- Support for Minecraft 26.4.
 - German translation.
 
 ### Fixed

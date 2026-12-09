@@ -13,7 +13,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 //? if >=1.21.6 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.util.ARGB;
 //?} else {
 /*import com.mojang.blaze3d.systems.RenderSystem;
@@ -22,7 +22,12 @@ import net.minecraft.util.FastColor;
 //? if <1.21.9 {
 /*import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 *///?}
-import net.minecraft.client.renderer.texture.DynamicTexture;
+//? if >=26.4 {
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
+//?} else {
+/*import net.minecraft.client.renderer.texture.DynamicTexture;
+*///?}
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import org.jspecify.annotations.Nullable;
@@ -39,6 +44,10 @@ public final class LoadingBackground {
 	// Image width that gets a blur radius of one pixel per step, so the blur looks the same at any resolution
 	private static final float BLUR_SCALE = 960.0F;
 
+	//? if >=26.4 {
+	// The texture manager doesn't free external textures, so release closes it
+	private static @Nullable TextureResources texture;
+	//?}
 	private static @Nullable Path shown;
 	private static @Nullable Path loading;
 	private static int shownBlur;
@@ -98,10 +107,15 @@ public final class LoadingBackground {
 		}
 		width = image.getWidth();
 		height = image.getHeight();
-		//? if >=1.21.5 {
-		Minecraft.getInstance().getTextureManager().register(TEXTURE,
+		//? if >=26.4 {
+		try (image) {
+			texture = TextureResources.from2dImage(() -> "Resume loading background", image);
+		}
+		Minecraft.getInstance().getTextureManager().registerProvider(TEXTURE, new ExternalTextureProvider(texture));
+		//?} else if >=1.21.5 {
+		/*Minecraft.getInstance().getTextureManager().register(TEXTURE,
 				new DynamicTexture(() -> "Resume loading background", image));
-		//?} else {
+		*///?} else {
 		/*Minecraft.getInstance().getTextureManager().register(TEXTURE, new DynamicTexture(image));
 		*///?}
 		shown = file;
@@ -164,7 +178,7 @@ public final class LoadingBackground {
 		float v = (height - sourceHeight) / 2.0F;
 		float brightness = Resume.config().brightness * fadeIn();
 		//? if >=1.21.6 {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, u, v, screenWidth, screenHeight, sourceWidth,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, 0, 0, u, v, screenWidth, screenHeight, sourceWidth,
 				sourceHeight, width, height, ARGB.white(alpha));
 		graphics.fill(0, 0, screenWidth, screenHeight, ARGB.black(alpha * (1.0F - brightness)));
 		//?} else {
@@ -189,6 +203,12 @@ public final class LoadingBackground {
 	private static void release() {
 		if (shown != null) {
 			Minecraft.getInstance().getTextureManager().release(TEXTURE);
+			//? if >=26.4 {
+			if (texture != null) {
+				texture.close();
+				texture = null;
+			}
+			//?}
 			shown = null;
 		}
 		loading = null;

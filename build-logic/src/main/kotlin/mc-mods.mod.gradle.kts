@@ -11,7 +11,7 @@ val javaVersion = mcVersion("java").toInt()
 val releaseVersion = "${modProperty("mod_version")}+$minecraftVersion"
 val fabricLoaderMinimum = extensions.getByType<VersionCatalogsExtension>().named("libs").version("fabric-loader-minimum")
 
-// Tells apart version projects of different mods, which share names like 26.3-fabric
+// Tells apart version projects of different mods, which share names like 26.4-fabric
 group = "${modProperty("maven_group")}.$modId"
 version = "$releaseVersion-$loader"
 base.archivesName = modDirectory.asFile.name
@@ -75,7 +75,8 @@ tasks.named<ProcessResources>("processResources") {
 		// A fixed floor instead of the loader built against, so packs on older loaders still work
 		"fabric_loader_minimum" to fabricLoaderMinimum,
 		// Any NeoForge build for this Minecraft version, not only the one built against
-		"neoforge_dependency" to mcVersion("neoforge").substringBeforeLast('.'),
+		// Betas sort below their release, so a beta stays the floor until a release exists
+		"neoforge_dependency" to mcVersion("neoforge").let { if ('-' in it) it else it.substringBeforeLast('.') },
 		"yacl_version" to mcVersion("yacl-$loader").removeSuffix("-$loader")
 	)
 	inputs.properties(properties)

@@ -73,7 +73,11 @@ public abstract class AbstractSelectionListMixin extends AbstractContainerWidget
 	@Override
 	public void rearrange$extractEntry(Object entry, GuiGraphicsExtractor graphics, float a) {
 		// A mouse position off the entry keeps its hover buttons and tooltips hidden
-		((ObjectSelectionList.Entry<?>) entry).extractContent(graphics, -1, -1, false, a);
+		//? if >=26.4 {
+		graphics.extractWithoutMouse(() -> ((ObjectSelectionList.Entry<?>) entry).extractContent(graphics, false));
+		//?} else {
+		/*((ObjectSelectionList.Entry<?>) entry).extractContent(graphics, -1, -1, false, a);
+		*///?}
 	}
 
 	@Override
@@ -182,7 +186,13 @@ public abstract class AbstractSelectionListMixin extends AbstractContainerWidget
 	}
 
 	@Inject(method = "extractWidgetRenderState", at = @At("HEAD"))
-	private void rearrange$frame(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	//? if >=26.4 {
+	private void rearrange$frame(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+	//?} else {
+	/*private void rearrange$frame(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	*///?}
 		ListDrag drag = this.rearrange$drag();
 		if (drag != null) {
 			drag.frame(mouseX, mouseY);
@@ -190,12 +200,20 @@ public abstract class AbstractSelectionListMixin extends AbstractContainerWidget
 	}
 
 	@Inject(method = "extractListItems", at = @At("HEAD"))
-	private void rearrange$openGap(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	//? if >=26.4 {
+	private void rearrange$openGap(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+	//?} else {
+	/*private void rearrange$openGap(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	*///?}
 		ListDrag.beforeItems((AbstractSelectionList<?>) (Object) this);
 	}
 
 	@Inject(method = "extractListItems", at = @At("TAIL"))
-	private void rearrange$closeGap(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	//? if >=26.4 {
+	private void rearrange$closeGap(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+	//?} else {
+	/*private void rearrange$closeGap(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	*///?}
 		ListDrag.afterItems((AbstractSelectionList<?>) (Object) this, graphics);
 	}
 }

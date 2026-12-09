@@ -7,7 +7,6 @@ import dev.creeperkatze.accelerate.mixin.HudAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
@@ -53,7 +52,7 @@ public final class FlightSpeed {
 				speed = steps > 0 ? faster(speed) : slower(speed);
 			}
 		}
-		return Mth.clamp(speed, 0.0F, maxSpeed());
+		return Math.clamp(speed, 0.0F, maxSpeed());
 	}
 
 	private static float faster(float speed) {
@@ -73,7 +72,7 @@ public final class FlightSpeed {
 	}
 
 	private static float rememberedSpeed() {
-		return Mth.clamp(Accelerate.config().rememberedSpeed * DEFAULT_SPEED, 0.0F, maxSpeed());
+		return Math.clamp(Accelerate.config().rememberedSpeed * DEFAULT_SPEED, 0.0F, maxSpeed());
 	}
 
 	public static void change(LocalPlayer player, int steps) {

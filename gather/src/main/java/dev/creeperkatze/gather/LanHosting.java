@@ -19,6 +19,14 @@ import net.minecraft.server.players.PlayerList;
 import net.minecraft.server.players.StoredUserList;
 import net.minecraft.util.HttpUtil;
 import net.minecraft.world.level.storage.LevelResource;
+//? if >=26.4 {
+import com.mojang.serialization.MapCodec;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionProviderCheck;
+import net.minecraft.server.permissions.PermissionSet;
+//?}
 
 import java.io.File;
 import java.io.IOException;
@@ -122,10 +130,40 @@ public final class LanHosting {
 	}
 
 	// The host can always manage who joins, even when the world doesn't allow cheats
+	//? if >=26.4 {
+	// Commands only accept permission checks, so the host gets a permission of its own for them
+	private static final Permission HOST = Permission.Atom.create(Identifier.fromNamespaceAndPath(Gather.MOD_ID, "host"));
+	private static final PermissionSet HOST_PERMISSIONS = permission -> permission.equals(HOST);
+
 	public static Predicate<CommandSourceStack> orHost(Predicate<CommandSourceStack> requirement) {
+		if (requirement instanceof PermissionProviderCheck<?> check) {
+			return new PermissionProviderCheck<>(new OrHost(check.test()));
+		}
+		return requirement;
+	}
+
+	public static PermissionSet withHost(MinecraftServer server, NameAndId player, PermissionSet permissions) {
+		return isHost(server, player) ? permissions.union(HOST_PERMISSIONS) : permissions;
+	}
+
+	private record OrHost(PermissionCheck requirement) implements PermissionCheck {
+		@Override
+		public boolean check(PermissionSet permissions) {
+			return this.requirement.check(permissions) || permissions.hasPermission(HOST);
+		}
+
+		// Only the command report of the data generator encodes permission checks
+		@Override
+		public MapCodec<OrHost> codec() {
+			return MapCodec.unit(this);
+		}
+	}
+	//?} else {
+	/*public static Predicate<CommandSourceStack> orHost(Predicate<CommandSourceStack> requirement) {
 		return source -> requirement.test(source)
 				|| source.getEntity() instanceof ServerPlayer player && isHost(source.getServer(), player.getGameProfile());
 	}
+	*///?}
 
 	// The name vanilla gives a LAN world
 	public static String defaultServerName(MinecraftServer server) {

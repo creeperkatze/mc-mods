@@ -218,7 +218,7 @@ public final class GameStateCollector {
 				level.getThunderLevel(1.0F),
 				precipitation,
 				biome.is(Biomes.DEEP_DARK),
-				camera.getFluidInCamera(),
+				camera.getFogType(),
 				Math.clamp(player.getHealth() / maxHealth, 0.0F, 1.0F),
 				Math.clamp(player.getAirSupply() / (float) Math.max(player.getMaxAirSupply(), 1), 0.0F, 1.0F),
 				player.getPercentFrozen(),

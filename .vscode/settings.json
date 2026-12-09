@@ -3,7 +3,7 @@
 	"java.configuration.updateBuildConfiguration": "automatic",
 	"java.compile.nullAnalysis.mode": "automatic",
 	"java.import.gradle.wrapper.enabled": false,
-	"java.import.gradle.version": "9.8.2",
+	"java.import.gradle.version": "9.9.1",
 	"editor.defaultFormatter": "oxc.oxc-vscode",
 	"[java]": {
 		"editor.defaultFormatter": "redhat.java"

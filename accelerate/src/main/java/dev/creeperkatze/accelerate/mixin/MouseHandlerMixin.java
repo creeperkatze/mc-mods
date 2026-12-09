@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(MouseHandler.class)
 public class MouseHandlerMixin {
-	@WrapOperation(method = "onScroll", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(FFF)F"))
+	@WrapOperation(method = "onScroll", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F"))
 	private float accelerate$scrollSpeed(float value, float min, float max, Operation<Float> original) {
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (!FlightSpeed.isActive(player)) {

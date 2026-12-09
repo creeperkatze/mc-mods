@@ -9,6 +9,9 @@ import dev.creeperkatze.illuminate.output.hyperion.HyperionOutput;
 import dev.creeperkatze.illuminate.output.openrgb.OpenRgbOutput;
 import dev.creeperkatze.illuminate.output.signalrgb.SignalRgbOutput;
 import dev.creeperkatze.illuminate.scene.Rgb;
+//? if >=26.4 {
+import net.minecraft.client.gui.components.debug.DebugGroup;
+//?}
 //? if >=1.21.9 {
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
@@ -28,10 +31,17 @@ import java.util.Locale;
 //? if >=1.21.9 {
 public final class IlluminateDebugEntry implements DebugScreenEntry {
 	public static final Identifier ID = Identifier.fromNamespaceAndPath(Illuminate.MOD_ID, Illuminate.MOD_ID);
+	//? if >=26.4 {
+	private static final DebugGroup GROUP = DebugGroup.Builder.titleless().build();
+	//?}
 
 	@Override
 	public void display(DebugScreenDisplayer displayer, @Nullable Level serverOrClientLevel, @Nullable LevelChunk clientChunk, @Nullable LevelChunk serverChunk) {
-		displayer.addToGroup(ID, lines());
+		//? if >=26.4 {
+		displayer.addToGroup(GROUP, lines());
+		//?} else {
+		/*displayer.addToGroup(ID, lines());
+		*///?}
 	}
 
 	@Override

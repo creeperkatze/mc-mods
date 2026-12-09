@@ -11,7 +11,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Screen.class)
 public class ScreenMixin {
 	@Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
-	private void resume$extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	//? if >=26.4 {
+	private void resume$extractBackground(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+	//?} else {
+	/*private void resume$extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	*///?}
 		if (LoadingBackground.extract((Screen) (Object) this, graphics)) {
 			ci.cancel();
 		}

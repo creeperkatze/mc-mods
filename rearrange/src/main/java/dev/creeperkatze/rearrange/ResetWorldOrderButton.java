@@ -13,7 +13,7 @@ import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.worldselection.WorldSelectionList;
 //? if >=1.21.6 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -66,14 +66,21 @@ public class ResetWorldOrderButton extends Button.Plain {
 		}
 	}
 
-	//? if >=1.21.9 {
+	//? if >=26.4 {
 	@Override
+	protected void extractContents(GuiGraphicsExtractor graphics) {
+		this.active = WorldOrder.hasOrder();
+		this.extractDefaultSprite(graphics);
+		this.extractIcon(graphics);
+	}
+	//?} else if >=1.21.9 {
+	/*@Override
 	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		this.active = WorldOrder.hasOrder();
 		this.extractDefaultSprite(graphics);
 		this.extractIcon(graphics);
 	}
-	//?} else {
+	*///?} else {
 	/*@Override
 	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		this.active = WorldOrder.hasOrder();
@@ -91,7 +98,7 @@ public class ResetWorldOrderButton extends Button.Plain {
 		int x = this.getX() + (this.getWidth() - ICON_WIDTH) / 2;
 		int y = this.getY() + (this.getHeight() - ICON_HEIGHT) / 2 + 1;
 		//? if >=1.21.6 {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ICON, x, y, ICON_WIDTH, ICON_HEIGHT, this.active ? -1 : DISABLED_COLOR);
+		graphics.blitSprite(GuiPipeline.TEXTURED, ICON, x, y, ICON_WIDTH, ICON_HEIGHT, this.active ? -1 : DISABLED_COLOR);
 		//?} else {
 		/*float shade = this.active ? 1.0F : (DISABLED_COLOR & 0xFF) / 255.0F;
 		graphics.setColor(shade, shade, shade, 1.0F);

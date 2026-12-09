@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Support for Minecraft 26.4.
+
 ### Fixed
 
 - The banner in the NeoForge mod list no longer has empty space on the sides.

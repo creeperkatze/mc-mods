@@ -21,7 +21,7 @@ body:
     attributes:
       label: Mod and Minecraft version
       description: The exact versions from your launcher's mod list or the mod's filename.
-      placeholder: 1.0.0+26.3
+      placeholder: 1.0.0+26.4
     validations:
       required: true
   - type: textarea

@@ -57,8 +57,13 @@ final class CopyScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	//? if >=26.4 {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+	//?} else {
+	/*public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		super.extractRenderState(graphics, mouseX, mouseY, a);
+	*///?}
 		int xCenter = this.width / 2;
 		int yCenter = this.height / 2;
 		ProgressGrid grid = this.job.grid();

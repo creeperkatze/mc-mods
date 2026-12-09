@@ -17,13 +17,13 @@ plugins {
 rootProject.name = "mc-mods"
 
 val modTargets = mapOf(
-	"accelerate" to listOf("1.21.1", "1.21.11", "26.2", "26.3"),
-	"rearrange" to listOf("1.21.1", "1.21.11", "26.2", "26.3"),
-	"organize" to listOf("1.21.1", "1.21.11", "26.2", "26.3"),
-	"gather" to listOf("26.2", "26.3"),
-	"illuminate" to listOf("1.21.1", "1.21.11", "26.2", "26.3"),
-	"resume" to listOf("1.21.1", "1.21.11", "26.2", "26.3"),
-	"exchange" to listOf("26.2", "26.3")
+	"accelerate" to listOf("1.21.1", "1.21.11", "26.2", "26.3", "26.4"),
+	"rearrange" to listOf("1.21.1", "1.21.11", "26.2", "26.3", "26.4"),
+	"organize" to listOf("1.21.1", "1.21.11", "26.2", "26.3", "26.4"),
+	"gather" to listOf("26.2", "26.3", "26.4"),
+	"illuminate" to listOf("1.21.1", "1.21.11", "26.2", "26.3", "26.4"),
+	"resume" to listOf("1.21.1", "1.21.11", "26.2", "26.3", "26.4"),
+	"exchange" to listOf("26.2", "26.3", "26.4")
 )
 
 // Voxy only exists for Fabric
@@ -53,6 +53,6 @@ stonecutter {
 				}
 			}
 		}
-		vcsVersion = "26.3-fabric"
+		vcsVersion = "26.4-fabric"
 	}
 }

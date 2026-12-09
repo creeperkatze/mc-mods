@@ -16,6 +16,7 @@
 		"PublishCommandMixin",
 		"ServerGamePacketListenerImplMixin",
 		"ServerLoginPacketListenerImplMixin",
+		"ServerPlayerMixin",
 		"WorldOptionsScreenMixin"
 	],
 	"injectors": {

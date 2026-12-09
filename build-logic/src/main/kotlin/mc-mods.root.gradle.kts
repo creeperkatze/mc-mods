@@ -20,7 +20,7 @@ tasks.register("genSources") {
 tasks.register("runAll") {
 	group = "run"
 	val target = providers.gradleProperty("runAll").orNull
-		?: throw GradleException("Pass a target, e.g. ./gradlew runAll -PrunAll=26.3-fabric")
+		?: throw GradleException("Pass a target, e.g. ./gradlew runAll -PrunAll=26.4-fabric")
 	val host = targetProjects(target).firstOrNull()
 		?: throw GradleException("No mod supports $target")
 	dependsOn("${host.path}:runClient")

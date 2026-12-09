@@ -11,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import org.jspecify.annotations.Nullable;
 
@@ -235,7 +234,7 @@ public final class ListDrag {
 		int bottom = scrolled.getBottom() - SCROLL_EDGE;
 		double depth = mouseY < top ? mouseY - top : mouseY > bottom ? mouseY - bottom : 0;
 		if (depth != 0) {
-			double speed = Mth.clamp(depth / SCROLL_EDGE, -1.0, 1.0) * SCROLL_SPEED;
+			double speed = Math.clamp(depth / SCROLL_EDGE, -1.0, 1.0) * SCROLL_SPEED;
 			scrolled.setScrollAmount(scrollAmount(scrolled) + speed * elapsed);
 		}
 		this.update();
@@ -310,7 +309,8 @@ public final class ListDrag {
 		boolean free = this.move.transfer() != null;
 		int top = free ? 0 : this.list.getY();
 		int bottom = free ? Minecraft.getInstance().getWindow().getGuiScaledHeight() : this.list.getBottom();
-		return Mth.clamp(this.mouseY - this.grabOffsetY, top, bottom - this.bounds(this.dragged).height());
+		// Math.clamp throws when the entry is taller than the list
+		return Math.max(top, Math.min(this.mouseY - this.grabOffsetY, bottom - this.bounds(this.dragged).height()));
 	}
 
 	private boolean targets(AbstractSelectionList<?> list) {

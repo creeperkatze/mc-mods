@@ -16,9 +16,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-//? if >=1.21.9 {
-import net.neoforged.neoforge.client.event.RegisterDebugEntriesEvent;
-//?}
+//? if >=26.4 {
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+//?} else if >=1.21.9 {
+/^import net.neoforged.neoforge.client.event.RegisterDebugEntriesEvent;
+^///?}
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.event.GameShuttingDownEvent;
 
@@ -44,11 +47,15 @@ public class IlluminateNeoForge {
 		event.getDispatcher().register(IlluminateCommands.create());
 	}
 
-	//? if >=1.21.9 {
-	private static void registerDebugEntries(RegisterDebugEntriesEvent event) {
+	//? if >=26.4 {
+	private static void registerDebugEntries(RegisterEvent event) {
+		event.register(ClientRegistries.DEBUG_SCREEN_ENTRY, IlluminateDebugEntry.ID, IlluminateDebugEntry::new);
+	}
+	//?} else if >=1.21.9 {
+	/^private static void registerDebugEntries(RegisterDebugEntriesEvent event) {
 		event.register(IlluminateDebugEntry.ID, new IlluminateDebugEntry());
 	}
-	//?}
+	^///?}
 
 	@SubscribeEvent
 	public static void onShuttingDown(GameShuttingDownEvent event) {
