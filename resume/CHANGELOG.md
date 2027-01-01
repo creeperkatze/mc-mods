@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.2] - 2027-01-01
+
 ### Added
 
 - Support for Minecraft 26.4.1.
