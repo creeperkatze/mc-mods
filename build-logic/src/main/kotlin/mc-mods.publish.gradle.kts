@@ -83,7 +83,7 @@ publishMods {
 				projectId = modrinthId
 				projectDescription = modrinthDescription
 				accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-				minecraftVersions.add(minecraft)
+				minecraftVersions.addAll(node.supportedMinecraftVersions)
 				environment = if (clientOnly) ModrinthEnvironment.CLIENT_ONLY else ModrinthEnvironment.CLIENT_AND_SERVER
 				additionalFile(sources) {
 					type = SOURCES_JAR
@@ -97,7 +97,7 @@ publishMods {
 				from(options.get())
 				projectId = curseforgeId
 				accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
-				minecraftVersions.add(minecraft)
+				minecraftVersions.addAll(node.supportedMinecraftVersions)
 				client = true
 				server = !clientOnly
 				additionalFiles.from(sources)

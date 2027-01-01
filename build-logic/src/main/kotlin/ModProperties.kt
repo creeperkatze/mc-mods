@@ -30,6 +30,10 @@ fun Project.modPropertyList(key: String): List<String> =
 val Project.minecraftVersion: String
 	get() = name.substringBeforeLast('-')
 
+// Every Minecraft version the jar built for this target also runs on, oldest first
+val Project.supportedMinecraftVersions: List<String>
+	get() = if (minecraftVersion == "26.4") listOf("26.4", "26.4.1") else listOf(minecraftVersion)
+
 val Project.loader: String
 	get() = name.substringAfterLast('-')
 

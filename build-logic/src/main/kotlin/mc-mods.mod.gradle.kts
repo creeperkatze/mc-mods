@@ -68,9 +68,9 @@ tasks.named<ProcessResources>("processResources") {
 		"mod_name" to modProperty("mod_name"),
 		"mod_description" to modProperty("mod_description"),
 		"mod_license" to modProperty("mod_license"),
-		"minecraft_version" to minecraftVersion,
-		// Fabric reads ~1.21.1 as below 1.22, which would include every later 1.21 release
-		"minecraft_dependency" to if (isObfuscated) minecraftVersion else "~$minecraftVersion",
+		"minecraft_dependency" to supportedMinecraftVersions.let {
+			if (loader == "fabric") ">=${it.first()} <=${it.last()}" else "[${it.first()},${it.last()}]"
+		},
 		"java_version" to javaVersion.toString(),
 		// A fixed floor instead of the loader built against, so packs on older loaders still work
 		"fabric_loader_minimum" to fabricLoaderMinimum,
